@@ -1,9 +1,15 @@
 import { Biblioteca } from "./biblioteca.js";
-import { datosVideojuegos } from "./datos.js";
-import { ordenar, estadisticas, fechaLegible, diasDesde } from "./logica.js";
+import { ordenar, fechaLegible, diasDesde } from "./logica.js";
 import { Videojuego } from "./videojuego.js";
 
-const biblioteca = Biblioteca.desdeDatos(datosVideojuegos);
+let biblioteca = null;
+
+fetch("datos/videojuegos.json")
+  .then((respuesta) => respuesta.json())
+  .then((lista) => {
+    biblioteca = Biblioteca.desdeDatos(lista);
+    actualizar();
+  });
 
 const DIAS_RECIENTE = 2190; // 6 años
 const puntuacionBueno = 97;
@@ -85,9 +91,10 @@ function pintarEstadisticas() {
 
 }
 
-pintarEstadisticas(biblioteca.listar());
-
 function actualizar() {
+  if (biblioteca === null) {
+    return; // los datos aún no han llegado
+  }
   const encontrados = biblioteca.buscar(textoBuscado);
   const ordenados = ordenar(encontrados, criterio);
   pintarEstadisticas();
