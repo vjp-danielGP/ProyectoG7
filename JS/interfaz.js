@@ -180,14 +180,16 @@ const PATRON_TITULO = /^.{2,40}$/;
 
 const formulario = document.querySelector("#anadir");
 
-const campo = document.querySelector("#campo")
+const campo = document.querySelector("#campo");
+
+const alerta = document.querySelector("#alerta");
 
 formulario.addEventListener("submit", (event) => {
   event.preventDefault(); // Evita que la página recargue
   const titulo = campo.value.trim();
 
   if (!PATRON_TITULO.test(titulo)) {
-    alert("Entre 2 y 40 letras");
+    alerta.textContent = "Error al añadir, debe tener entre 2 y 40 caracteres";
     return;
   }
 
@@ -199,6 +201,8 @@ formulario.addEventListener("submit", (event) => {
     Puntuacion: 0,
     Estado: "Pendiente",
   }));
+
+  alerta.textContent = "";
 
   actualizar();
 
