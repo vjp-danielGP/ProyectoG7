@@ -4,12 +4,31 @@ import { Videojuego } from "./videojuego.js";
 
 let biblioteca = null;
 
-fetch("datos/videojuegos.json")
-  .then((respuesta) => respuesta.json())
-  .then((lista) => {
+async function cargarVideojuegos() {
+  const respuesta = await fetch("datos/videojuegos.json");
+
+  if (!respuesta.ok) {
+    throw new Error("Error " + respuesta.status);
+  }
+
+  return await respuesta.json();
+}
+
+const estadoCarga = document.querySelector("#estadoCarga");
+async function iniciar() {
+  estadoCarga.textContent = "Cargando...";
+  try {
+    const lista = await cargarVideojuegos();
     biblioteca = Biblioteca.desdeDatos(lista);
+    estadoCarga.textContent = "";
     actualizar();
-  });
+  } catch (error) {
+    estadoCarga.textContent = "No se pudieron cargar los videojuegos";
+  }
+}
+
+iniciar();
+
 
 const DIAS_RECIENTE = 2190; // 6 años
 const puntuacionBueno = 97;
