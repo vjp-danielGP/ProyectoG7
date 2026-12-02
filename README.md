@@ -13,7 +13,14 @@ Id, Título, Desarrollador, Año, Género, Puntuación, Estado.
 ## Sprint 1
 - La página (index.html), estilos.css, función pintar(lista) y estadísticas
 - Buscar y ordenar (botones y eventos)
-- Cookies, fechas legibles y validación utilizando una expresión regular.
+- Cookies, fechas legibles y validación utilizando una expresión regular
+
+## Sprint 2
+- Módulos (datos, lógica, interfaz) - videojuegos.json, logica.js, interfaz.js
+- Clases (entidad y clase gestora) - videojuego.js, biblioteca.js
+- Estadísticas con métodos de array (map, filter, reduce)
+- Datos externos (fichero json) - videojuegos.json 
+- Carga con async/await y try/catch
 
 ## Cómo se ejecuta
 Abrir index.html y la consola (F12)
@@ -33,5 +40,13 @@ Ninguno
 - 04/11/2026 - Daniel el escribe código y hace commits
 - 08/11/2026 - Daniel el escribe código y hace commits (En casa)
 - 09/11/2026 - Sergio escribe código y hace commits
+
+## En pareja - Sprint 2
+- 16/11/2026 - Daniel escribe código y hace commits
+- 18/11/2026 - Sergio escribe código y hace commits
+- 23/11/2026 - Daniel escribe código y hace commits
+- 25/11/2026 - Sergio escribe código y hace commits
+- 30/11/2026 - Daniel escribe código y hace commits
+- 02/12/2026 - Sergio escribe código y hace commits
 
 En cada commit aparece indicado en el mensaje que se ha añadido/modificado
